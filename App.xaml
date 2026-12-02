@@ -23,11 +23,7 @@
             <Style TargetType="DatePicker" BasedOn="{StaticResource MaterialDesignFloatingHintDatePicker}">
                 <Setter Property="Margin" Value="10"/>
                 <Setter Property="VerticalAlignment" Value="Bottom"/>
-                <Style.Resources>
-                    <Style TargetType="materialDesign:MaterialDateDisplay">
-                        <Setter Property="HorizontalAlignment" Value="Right"/>
-                    </Style>
-                </Style.Resources>
+                <Setter Property="SelectedDateFormat" Value="Short"/>
             </Style>
             <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignFloatingHintTextBox}">
                 <Setter Property="Margin" Value="10"/>

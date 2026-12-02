@@ -1,5 +1,6 @@
 ﻿using System.Configuration;
 using System.Data;
+using System.IO;
 using System.Windows;
 
 namespace trpo_9_km
@@ -9,6 +10,13 @@ namespace trpo_9_km
     /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+
+            string path = "Schedules";
+            Directory.CreateDirectory(path);
+        }
     }
 
 }

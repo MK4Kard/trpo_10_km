@@ -6,6 +6,7 @@
       xmlns:local="clr-namespace:trpo_9_km.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
+      DataContext="{Binding RelativeSource={RelativeSource Self}}"
       Title="MainPage">
 
     <Grid>
@@ -18,7 +19,7 @@
             <DatePicker/>
             <Button Content="Скопировать" Click="Copy_Click"/>
         </StackPanel>
-        <ListView Grid.Row="1" SelectionMode="Single">
+        <ListView Grid.Row="1" SelectionMode="Single" ItemsSource="{Binding Schedules}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid>
@@ -27,15 +28,16 @@
                             <ColumnDefinition/>
                             <ColumnDefinition Width="200"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="Номер занятия"/>
+                        <TextBlock Grid.Column="0" Text="{Binding Lesson}"/>
                         <StackPanel Grid.Column="1">
-                            <TextBlock Text="Дисциплина"/>
-                            <TextBlock Text="Преподаватель"/>
-                            <TextBlock Text="Аудитория"/>
+                            <TextBlock Text="{Binding Discipline}"/>
+                            <TextBlock Text="{Binding Teacher}"/>
+                            <TextBlock Text="{Binding Auditorium}"/>
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="Дата"/>
-                            <TextBlock Text="Время"/>
+                            <TextBlock Text="{Binding Date}"/>
+                            <TextBlock Text="{Binding TimeStart}"/>
+                            <TextBlock Text="{Binding TimeEnd}"/>
                         </StackPanel>
                     </Grid>
                 </DataTemplate>
