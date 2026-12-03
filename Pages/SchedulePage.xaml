@@ -10,7 +10,7 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="SchedulePage"
-      DataContext="{Binding RelativeSource={RelativeSource Self}}">
+      DataContext="{Binding RelativeSource={RelativeSource Self}}" Cursor="">
     <Page.Resources>
         <converters:BoolConverter x:Key="boolConvert"/>
         <converters:DateTimeToDateOnlyConverter x:Key="dateConvert"/>
@@ -19,13 +19,6 @@
     </Page.Resources>
 
     <Grid>
-        <Grid.BindingGroup>
-            <BindingGroup NotifyOnValidationError="True">
-                <BindingGroup.ValidationRules>
-                    
-                </BindingGroup.ValidationRules>
-            </BindingGroup>
-        </Grid.BindingGroup>
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/>
             <RowDefinition Height="*"/>
@@ -33,9 +26,9 @@
         </Grid.RowDefinitions>
         <Button Grid.Row="0" Content="Обратно" Click="Back_Click"/>
         <UniformGrid Grid.Row="1">
-            <TextBox m:HintAssist.Hint="Номер занятия">
+            <TextBox m:HintAssist.Hint="Номер занятия" IsEnabled="{Binding IsCreate}">
                 <TextBox.Text>
-                    <Binding Path="schedule.Lesson" Converter="{StaticResource intConvert}" 
+                    <Binding Path="Schedule.Lesson" Converter="{StaticResource intConvert}" 
                              Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
                             <validators:IsLessonRule/>
@@ -45,7 +38,7 @@
             </TextBox>
             <TextBox m:HintAssist.Hint="Дисциплина">
                 <TextBox.Text>
-                    <Binding Path="schedule.Discipline" Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
+                    <Binding Path="Schedule.Discipline" Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
                             <validators:IsStringRule/>
                         </Binding.ValidationRules>
@@ -54,7 +47,7 @@
             </TextBox>
             <TextBox m:HintAssist.Hint="Преподаватель">
                 <TextBox.Text>
-                    <Binding Path="schedule.Teacher" Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
+                    <Binding Path="Schedule.Teacher" Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
                             <validators:IsStringRule/>
                         </Binding.ValidationRules>
@@ -63,7 +56,7 @@
             </TextBox>
             <DatePicker m:HintAssist.Hint="Дата">
                 <DatePicker.SelectedDate>
-                    <Binding Path="schedule.Date" Converter="{StaticResource dateConvert}"
+                    <Binding Path="Schedule.Date" Converter="{StaticResource dateConvert}"
                              Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
                             <validators:IsDateRule ValidationStep="ConvertedProposedValue"/>
@@ -73,7 +66,7 @@
             </DatePicker>
             <TextBox m:HintAssist.Hint="Время начала">
                 <TextBox.Text>
-                    <Binding Path="schedule.TimeStart" Converter="{StaticResource timeConvert}"
+                    <Binding Path="Schedule.TimeStart" Converter="{StaticResource timeConvert}"
                              Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
                             <validators:IsTimeRule/>
@@ -83,7 +76,7 @@
             </TextBox>
             <TextBox m:HintAssist.Hint="Время окончания">
                 <TextBox.Text>
-                    <Binding Path="schedule.TimeEnd" Converter="{StaticResource timeConvert}"
+                    <Binding Path="Schedule.TimeEnd" Converter="{StaticResource timeConvert}"
                              Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
                             <validators:IsTimeRule/>
@@ -93,7 +86,7 @@
             </TextBox>
             <TextBox m:HintAssist.Hint="Аудитория">
                 <TextBox.Text>
-                    <Binding Path="schedule.Auditorium" Converter="{StaticResource intConvert}"
+                    <Binding Path="Schedule.Auditorium" Converter="{StaticResource intConvert}"
                              Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
                             <validators:IsAuditoriumRule/>
@@ -102,8 +95,7 @@
                 </TextBox.Text>
             </TextBox>
         </UniformGrid>
-        <Button Grid.Row="2" Content="Сохранить" Click="Save_Click">
-            
-        </Button>
+        <Button Grid.Row="2" Content="Сохранить" Click="Save_Click"
+                IsEnabled="{Binding Valid}"/>
     </Grid>
 </Page>

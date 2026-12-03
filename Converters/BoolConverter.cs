@@ -8,23 +8,17 @@ using System.Windows.Data;
 
 namespace trpo_9_km.Converters
 {
-    public class BoolConverter : IMultiValueConverter
+    public class BoolConverter : IValueConverter
     {
-        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (values.LongLength > 0)
-            {
-                foreach (var value in values)
-                {
-                    if (value is bool && (bool)value)
-                        return false;
-                }
-            }
+            if (value is bool b)
+                return b;
 
             return true;
         }
 
-        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotImplementedException();
         }

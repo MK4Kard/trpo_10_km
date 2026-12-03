@@ -17,7 +17,7 @@
                 <Setter Property="MinWidth" Value="140"/>
                 <Setter Property="FontSize" Value="12"/>
             </Style>
-            <Style TargetType="ListView" BasedOn="{StaticResource MaterialDesignCardsListBox}">
+            <Style TargetType="ListView" BasedOn="{StaticResource MaterialDesignListView}">
                 <Setter Property="Margin" Value="5"/>
             </Style>
             <Style TargetType="DatePicker" BasedOn="{StaticResource MaterialDesignFloatingHintDatePicker}">

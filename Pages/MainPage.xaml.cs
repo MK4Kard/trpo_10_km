@@ -55,7 +55,13 @@ namespace trpo_9_km.Pages
 
         private void Update_Click(object sender, RoutedEventArgs e)
         {
+            if (SelectedSchedule == null)
+            {
+                MessageBox.Show("Выберите занятие");
+                return;
+            }
 
+            NavigationService.Navigate(new SchedulePage(SelectedSchedule));
         }
 
         private void Delete_Click(object sender, RoutedEventArgs e)

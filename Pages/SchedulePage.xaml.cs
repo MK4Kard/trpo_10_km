@@ -26,18 +26,17 @@ namespace trpo_9_km.Pages
         public event PropertyChangedEventHandler? PropertyChanged;
         private static string path = "Schedules";
         private Schedule _schedule = new();
-        public Schedule schedule
+        public Schedule Schedule
         {
             get => _schedule;
             set { _schedule = value; OnPropertyChanged(); }
         }
+        public bool Valid { get; set; } = false;
+        public bool IsCreate { get; set; } = true; 
 
         public SchedulePage(Schedule? schedule)
         {
             InitializeComponent();
-
-            if (schedule != null)
-                this.schedule = schedule;
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)
@@ -53,11 +52,11 @@ namespace trpo_9_km.Pages
                 return; // добавить в валидацию?
             }
 
-            var subpath = $"{schedule.Date.ToString()}";
+            var subPath = $"{Schedule.Date.ToString()}";
             DirectoryInfo dirInfo = new DirectoryInfo(path);
-            dirInfo.CreateSubdirectory(subpath);
+            dirInfo.CreateSubdirectory(subPath);
 
-            var dirName = $"{path}/{subpath}";
+            var dirName = $"{path}/{subPath}";
 
             var schedules = new List<int>();
             var files = Directory.GetFiles(dirName);
@@ -67,13 +66,13 @@ namespace trpo_9_km.Pages
                 schedules.Add(Convert.ToInt32(notDir.Substring(0, notDir.Length - 5)));
             }
 
-            if (schedules.Contains(schedule.Lesson))
+            if (schedules.Contains(Schedule.Lesson) && IsCreate)
             {
                 MessageBox.Show("Данный урок уже занят");
                 return; // надо добавлять в валидацию?
             }
 
-            var file = $"{dirName}/{schedule.Lesson}.json";
+            var file = $"{dirName}/{Schedule.Lesson}.json";
 
             var options = new JsonSerializerOptions
             {
