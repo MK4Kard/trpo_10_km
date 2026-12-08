@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -25,10 +26,15 @@ namespace trpo_9_km.Pages
     {
         private static string path = "Schedules";
         public ObservableCollection<Schedule> Schedules { get; set; } = new();
+        public ICollectionView schedulesView { get; set; }
         public Schedule? SelectedSchedule { get; set; }
+        public DateTime SelectedDate { get; set; } = DateTime.Now;
 
         public MainPage()
         {
+            schedulesView = CollectionViewSource.GetDefaultView(Schedules);
+            schedulesView.Filter = FilterForms;
+            
             LoadFiles();
             InitializeComponent();
         }
@@ -50,7 +56,7 @@ namespace trpo_9_km.Pages
 
         private void Create_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new SchedulePage(null));
+            NavigationService.Navigate(new SchedulePage(null, false));
         }
 
         private void Update_Click(object sender, RoutedEventArgs e)
@@ -61,17 +67,53 @@ namespace trpo_9_km.Pages
                 return;
             }
 
-            NavigationService.Navigate(new SchedulePage(SelectedSchedule));
+            NavigationService.Navigate(new SchedulePage(SelectedSchedule, false));
         }
 
         private void Delete_Click(object sender, RoutedEventArgs e)
         {
-            
+            if (SelectedSchedule == null)
+            {
+                MessageBox.Show("Выберите занятие");
+                return;
+            }
+
+            var dateFolder = SelectedSchedule.Date?.ToString("yyyy-MM-dd");
+            var pathDel = path + $"/{dateFolder}/{SelectedSchedule.Lesson}.json";
+            File.Delete(pathDel);
+            Schedules.Remove(SelectedSchedule);
         }
 
         private void Copy_Click(object sender, RoutedEventArgs e)
         {
+            if (SelectedSchedule == null)
+            {
+                MessageBox.Show("Выберите занятие");
+                return;
+            }
 
+            Schedule clonedSchedule = SelectedSchedule.Clone(DateOnly.FromDateTime(DateTime.Now.AddDays(1)),
+                SelectedSchedule.TimeStart, SelectedSchedule.TimeEnd);
+
+            NavigationService.Navigate(new SchedulePage(clonedSchedule, true));
+        }
+
+        public bool FilterForms(object obj)
+        {
+            if (obj is not Schedule)
+                return false;
+
+            var schedule = (Schedule)obj;
+
+            if (schedule.Date != DateOnly.FromDateTime(SelectedDate))
+                return false;
+
+            return true;
+        }
+
+        private void DatePicker_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+        {
+            schedulesView.Refresh();
         }
     }
 }

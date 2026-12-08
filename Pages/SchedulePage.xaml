@@ -12,7 +12,6 @@
       Title="SchedulePage"
       DataContext="{Binding RelativeSource={RelativeSource Self}}" Cursor="">
     <Page.Resources>
-        <converters:BoolConverter x:Key="boolConvert"/>
         <converters:DateTimeToDateOnlyConverter x:Key="dateConvert"/>
         <converters:IntConverter x:Key="intConvert"/>
         <converters:TimeConverter x:Key="timeConvert"/>
@@ -24,72 +23,83 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="60"/>
         </Grid.RowDefinitions>
-        <Button Grid.Row="0" Content="Обратно" Click="Back_Click"/>
+        <StackPanel Orientation="Horizontal">
+            <Button Grid.Row="0" Content="Обратно" Click="Back_Click"/>
+            <ComboBox m:HintAssist.Hint="Готовый комплект" SelectionChanged="ComboBox_SelectionChanged">
+                <ComboBoxItem Content="Свой вариант"/>
+                <ComboBoxItem Content="Первая пара"/>
+                <ComboBoxItem Content="Физкультура"/>
+                <ComboBoxItem Content="Поход"/>
+            </ComboBox>
+        </StackPanel>
         <UniformGrid Grid.Row="1">
-            <TextBox m:HintAssist.Hint="Номер занятия" IsEnabled="{Binding IsCreate}">
+            <TextBox m:HintAssist.Hint="Номер занятия" IsEnabled="{Binding IsCreate}"
+                     Validation.Error="HandleValidationError">
                 <TextBox.Text>
                     <Binding Path="Schedule.Lesson" Converter="{StaticResource intConvert}" 
-                             Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
+                             Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <validators:IsLessonRule/>
+                            <validators:IsLessonRule ValidatesOnTargetUpdated="True"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
             </TextBox>
-            <TextBox m:HintAssist.Hint="Дисциплина">
+            <TextBox m:HintAssist.Hint="Дисциплина" Validation.Error="HandleValidationError" IsEnabled="{Binding IsDate}">
                 <TextBox.Text>
-                    <Binding Path="Schedule.Discipline" Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
+                    <Binding Path="Schedule.Discipline" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"
+                             NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <validators:IsStringRule/>
+                            <validators:IsStringRule ValidatesOnTargetUpdated="True"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
             </TextBox>
-            <TextBox m:HintAssist.Hint="Преподаватель">
+            <TextBox m:HintAssist.Hint="Преподаватель" Validation.Error="HandleValidationError" IsEnabled="{Binding IsDate}">
                 <TextBox.Text>
-                    <Binding Path="Schedule.Teacher" Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
+                    <Binding Path="Schedule.Teacher" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"
+                             NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <validators:IsStringRule/>
+                            <validators:IsStringRule ValidatesOnTargetUpdated="True"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
             </TextBox>
-            <DatePicker m:HintAssist.Hint="Дата">
+            <DatePicker m:HintAssist.Hint="Дата" Validation.Error="HandleValidationError">
                 <DatePicker.SelectedDate>
                     <Binding Path="Schedule.Date" Converter="{StaticResource dateConvert}"
-                             Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
+                             Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <validators:IsDateRule ValidationStep="ConvertedProposedValue"/>
+                            <validators:IsDateRule ValidatesOnTargetUpdated="True" ValidationStep="ConvertedProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </DatePicker.SelectedDate>
             </DatePicker>
-            <TextBox m:HintAssist.Hint="Время начала">
+            <TextBox m:HintAssist.Hint="Время начала" Validation.Error="HandleValidationError">
                 <TextBox.Text>
                     <Binding Path="Schedule.TimeStart" Converter="{StaticResource timeConvert}"
-                             Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
+                             Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <validators:IsTimeRule/>
+                            <validators:IsTimeRule ValidatesOnTargetUpdated="True"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
             </TextBox>
-            <TextBox m:HintAssist.Hint="Время окончания">
+            <TextBox m:HintAssist.Hint="Время окончания" Validation.Error="HandleValidationError">
                 <TextBox.Text>
                     <Binding Path="Schedule.TimeEnd" Converter="{StaticResource timeConvert}"
-                             Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
+                             Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <validators:IsTimeRule/>
+                            <validators:IsTimeRule ValidatesOnTargetUpdated="True"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
             </TextBox>
-            <TextBox m:HintAssist.Hint="Аудитория">
+            <TextBox m:HintAssist.Hint="Аудитория" Validation.Error="HandleValidationError" IsEnabled="{Binding IsDate}">
                 <TextBox.Text>
-                    <Binding Path="Schedule.Auditorium" Converter="{StaticResource intConvert}"
-                             Mode="OneWayToSource" UpdateSourceTrigger="PropertyChanged">
+                    <Binding Path="Schedule.Auditorium"
+                             Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <validators:IsAuditoriumRule/>
+                            <validators:IsStringRule ValidatesOnTargetUpdated="True"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>

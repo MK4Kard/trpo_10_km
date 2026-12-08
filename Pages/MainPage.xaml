@@ -16,7 +16,7 @@
             <RowDefinition Height="60"/>
         </Grid.RowDefinitions>
         <StackPanel Grid.Row="0" Orientation="Horizontal">
-            <DatePicker/>
+            <DatePicker SelectedDate="{Binding SelectedDate}" SelectedDateChanged="DatePicker_SelectedDateChanged"/>
             <Button Content="Скопировать" Click="Copy_Click"/>
         </StackPanel>
         <ListView Grid.Row="1" SelectionMode="Single" ItemsSource="{Binding Schedules}" SelectedItem="{Binding SelectedSchedule}" HorizontalContentAlignment="Stretch">

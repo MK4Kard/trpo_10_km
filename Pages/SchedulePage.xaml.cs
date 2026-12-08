@@ -31,12 +31,31 @@ namespace trpo_9_km.Pages
             get => _schedule;
             set { _schedule = value; OnPropertyChanged(); }
         }
-        public bool Valid { get; set; } = false;
-        public bool IsCreate { get; set; } = true; 
+        private int _numOfValidErrors;
+        public bool Valid => _numOfValidErrors == 0;
+        private bool _isCreate = true;
+        public bool IsCreate
+        {
+            get => _isCreate;
+            set { _isCreate = value; OnPropertyChanged(); }
+        }
+        private bool _isDate = true;
+        public bool IsDate
+        {
+            get => _isDate;
+            set { _isDate = value; OnPropertyChanged(); }
+        }
 
-        public SchedulePage(Schedule? schedule)
+        public SchedulePage(Schedule? schedule, bool date)
         {
             InitializeComponent();
+
+            if (schedule != null)
+            {
+                this.Schedule = schedule;
+                IsCreate = false;
+            }
+            IsDate = !date;
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)
@@ -46,13 +65,13 @@ namespace trpo_9_km.Pages
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (_schedule.TimeStart.AddMinutes(45) >= _schedule.TimeEnd)
+            if (_schedule.TimeStart.AddMinutes(45) > _schedule.TimeEnd)
             {
                 MessageBox.Show("Время окончания должно быть больше времени начала на 45 минут");
                 return; // добавить в валидацию?
             }
 
-            var subPath = $"{Schedule.Date.ToString()}";
+            var subPath = Schedule.Date?.ToString("yyyy-MM-dd");
             DirectoryInfo dirInfo = new DirectoryInfo(path);
             dirInfo.CreateSubdirectory(subPath);
 
@@ -62,17 +81,18 @@ namespace trpo_9_km.Pages
             var files = Directory.GetFiles(dirName);
             foreach (var s in files)
             {
-                var notDir = s.Substring(dirName.Length + 1);
-                schedules.Add(Convert.ToInt32(notDir.Substring(0, notDir.Length - 5)));
+                var name = Path.GetFileNameWithoutExtension(s);
+                if (int.TryParse(name, out int lesson))
+                    schedules.Add(lesson);
             }
 
-            if (schedules.Contains(Schedule.Lesson) && IsCreate)
+            if (schedules.Contains(_schedule.Lesson) && IsCreate)
             {
                 MessageBox.Show("Данный урок уже занят");
                 return; // надо добавлять в валидацию?
             }
 
-            var file = $"{dirName}/{Schedule.Lesson}.json";
+            var file = $"{dirName}/{_schedule.Lesson}.json";
 
             var options = new JsonSerializerOptions
             {
@@ -80,12 +100,55 @@ namespace trpo_9_km.Pages
             };
 
             var json = JsonSerializer.Serialize<Schedule>(_schedule, options);
-            File.WriteAllTextAsync(file, json);
+            File.WriteAllText(file, json);
 
             MessageBox.Show("Занятие добавлено");
         }
 
-        protected void OnPropertyChanged([CallerMemberName] string?  propertyName = null)
+        private void HandleValidationError(object sender, ValidationErrorEventArgs e)
+        {
+            if (e.Action == ValidationErrorEventAction.Added)
+                _numOfValidErrors++;
+            else
+                _numOfValidErrors--;
+
+            OnPropertyChanged(nameof(Valid));
+        }
+
+        private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ComboBox? comboBox = sender as ComboBox;
+            if (comboBox == null) return;
+
+            Schedule oldSchedule = _schedule;
+
+            Compiler compiler = new Compiler();
+            ScheduleBuilder builder;
+
+            var selected = (comboBox.SelectedItem as ComboBoxItem)?.Content?.ToString();
+
+            switch (selected)
+            {
+                case "Первая пара":
+                    builder = new FirstPair(_schedule.Discipline, _schedule.Teacher, _schedule.Auditorium);
+                    Schedule = compiler.Compile(builder);
+                    break;
+                case "Физкультура":
+                    builder = new PhysCulture(_schedule.Discipline, _schedule.Teacher,
+                        _schedule.Lesson, _schedule.TimeStart, _schedule.TimeEnd);
+                    Schedule = compiler.Compile(builder);
+                    break;
+                case "Поход":
+                    builder = new Hike(_schedule.Discipline, _schedule.Teacher, _schedule.Lesson);
+                    Schedule = compiler.Compile(builder);
+                    break;
+                default:
+                    Schedule = oldSchedule;
+                    break;
+            }
+        }
+
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }

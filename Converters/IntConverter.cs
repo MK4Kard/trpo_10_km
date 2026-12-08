@@ -24,12 +24,12 @@ namespace trpo_9_km.Converters
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (value == null)
-                return null!;
+                return null;
 
             if (int.TryParse(value.ToString(), out int i))
                 return i;
 
-            return null!;
+            return null;
         }
     }
 }
